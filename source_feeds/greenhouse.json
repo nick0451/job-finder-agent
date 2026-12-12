@@ -1,0 +1,26 @@
+{
+  "jobs": [
+    {
+      "title": "Senior Exchange Engineer",
+      "company": "Northwind Health",
+      "location": "Remote",
+      "remote": true,
+      "salary": 115000,
+      "seniority": "senior",
+      "skills": ["exchange", "microsoft 365", "entra id", "identity", "powershell"],
+      "description": "Lead Exchange and Entra ID modernization work across hybrid identity environments.",
+      "source": "greenhouse"
+    },
+    {
+      "title": "Microsoft 365 Engineer",
+      "company": "Crestline Systems",
+      "location": "Boulder, CO",
+      "remote": false,
+      "salary": 110000,
+      "seniority": "senior",
+      "skills": ["microsoft 365", "exchange", "active directory", "windows server", "identity"],
+      "description": "Support M365, Exchange, and endpoint identity operations in a hybrid enterprise environment.",
+      "source": "greenhouse"
+    }
+  ]
+}

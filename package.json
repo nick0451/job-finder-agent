@@ -1,0 +1,14 @@
+{
+  "name": "job-finder-agent-dashboard",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Web dashboard for the Job Finder Agent; ranking stays in the Python engine.",
+  "type": "module",
+  "scripts": {
+    "start": "node web/server.js",
+    "dev": "node --watch web/server.js --no-open"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

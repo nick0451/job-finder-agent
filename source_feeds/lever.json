@@ -1,0 +1,24 @@
+{
+  "data": [
+    {
+      "text": "Identity Engineer",
+      "categories": {
+        "location": ["Remote"],
+        "team": ["Security"]
+      },
+      "description": "Manage identity governance, Entra ID, and M365 security operations in a hybrid AWS and Microsoft environment.",
+      "hostedUrl": "https://example.com/lever/identity-eng",
+      "commitment": "Full-time"
+    },
+    {
+      "text": "Systems Engineer",
+      "categories": {
+        "location": ["Denver, CO"],
+        "team": ["Infrastructure"]
+      },
+      "description": "Support Windows Server, virtualization, and hybrid infrastructure modernization across enterprise systems.",
+      "hostedUrl": "https://example.com/lever/systems-eng",
+      "commitment": "Full-time"
+    }
+  ]
+}

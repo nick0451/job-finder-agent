@@ -1,0 +1,36 @@
+{
+  "_comment": "Copy to profile.json and edit. Skills are matched in job descriptions; must-have skills decide what shows.",
+  "target_roles": [
+    "Microsoft 365 Engineer",
+    "Exchange Engineer",
+    "Identity Engineer",
+    "Systems Engineer",
+    "Messaging Engineer",
+    "Systems Administrator",
+    "IT Administrator",
+    "Infrastructure Engineer"
+  ],
+  "must_have_skills": [
+    "exchange",
+    "microsoft 365",
+    "entra id",
+    "identity",
+    "windows server",
+    "powershell",
+    "active directory"
+  ],
+  "preferred_skills": [
+    "migration",
+    "hybrid exchange",
+    "exchange online",
+    "security",
+    "virtualization",
+    "cisco",
+    "hyper-v",
+    "cloud"
+  ],
+  "salary_floor": 100000,
+  "seniority": "senior",
+  "min_core_skills": 2,
+  "hide_below_floor": true
+}

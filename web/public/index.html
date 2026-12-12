@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Job Finder Agent</title>
+  <link rel="icon" href="orb.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <svg class="backdrop" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+      <radialGradient id="aquaField" cx="50%" cy="50%" r="50%">
+        <stop offset="0" stop-color="#7fd4f5" stop-opacity=".7"/>
+        <stop offset="1" stop-color="#8fdcf7" stop-opacity="0"/>
+      </radialGradient>
+      <radialGradient id="leafField" cx="50%" cy="50%" r="50%">
+        <stop offset="0" stop-color="#b0e48f" stop-opacity=".7"/>
+        <stop offset="1" stop-color="#b6e89a" stop-opacity="0"/>
+      </radialGradient>
+      <linearGradient id="ribbon" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="#5cc8f0" stop-opacity=".22"/>
+        <stop offset=".55" stop-color="#7fd9c8" stop-opacity=".18"/>
+        <stop offset="1" stop-color="#a6e07f" stop-opacity=".24"/>
+      </linearGradient>
+      <linearGradient id="pane" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#ffffff" stop-opacity=".7"/>
+        <stop offset="1" stop-color="#ffffff" stop-opacity=".15"/>
+      </linearGradient>
+    </defs>
+
+    <!-- soft color fields -->
+    <circle cx="160" cy="80" r="520" fill="url(#aquaField)"/>
+    <circle cx="1360" cy="880" r="600" fill="url(#leafField)"/>
+    <circle cx="1280" cy="140" r="340" fill="url(#aquaField)" opacity=".8"/>
+    <circle cx="40" cy="620" r="300" fill="url(#leafField)" opacity=".8"/>
+
+    <!-- shapes -->
+    <circle cx="1250" cy="190" r="150" fill="url(#pane)" stroke="#ffffff" stroke-opacity=".9" stroke-width="2"/>
+    <circle cx="1380" cy="300" r="70" fill="#4dbfe9" fill-opacity=".22"/>
+    <circle cx="1120" cy="330" r="26" fill="#8ad06f" fill-opacity=".3"/>
+    <circle cx="260" cy="780" r="200" fill="none" stroke="#3fb5e6" stroke-opacity=".2" stroke-width="34"/>
+    <circle cx="260" cy="780" r="128" fill="#ffffff" fill-opacity=".45"/>
+    <circle cx="60" cy="420" r="58" fill="#8ad06f" fill-opacity=".32"/>
+    <circle cx="20" cy="160" r="90" fill="none" stroke="#ffffff" stroke-opacity=".8" stroke-width="2"/>
+    <rect x="1000" y="560" width="320" height="320" rx="76" transform="rotate(-18 1160 720)" fill="#ffffff" fill-opacity=".35" stroke="#ffffff" stroke-opacity=".8" stroke-width="2"/>
+    <rect x="1240" y="470" width="150" height="150" rx="38" transform="rotate(14 1315 545)" fill="#4dbfe9" fill-opacity=".16"/>
+    <path d="M0,680 C260,600 520,630 780,690 C1040,750 1240,690 1440,630 L1440,900 L0,900 Z" fill="url(#ribbon)"/>
+    <path d="M0,760 C300,690 560,720 820,770 C1080,820 1260,780 1440,740 L1440,900 L0,900 Z" fill="#a6e07f" fill-opacity=".14"/>
+    <path d="M0,730 C300,660 560,690 820,740 C1080,790 1260,750 1440,710" fill="none" stroke="#ffffff" stroke-opacity=".75" stroke-width="2"/>
+
+    <!-- dot clusters -->
+    <g fill="#ffffff" fill-opacity=".85">
+      <circle cx="1060" cy="80" r="10"/>
+      <circle cx="1094" cy="122" r="6"/>
+      <circle cx="1028" cy="132" r="7"/>
+    </g>
+    <g fill="#3fb5e6" fill-opacity=".28">
+      <circle cx="560" cy="50" r="16"/>
+      <circle cx="604" cy="86" r="8"/>
+      <circle cx="530" cy="96" r="5"/>
+    </g>
+    <g fill="#5bb85a" fill-opacity=".25">
+      <circle cx="720" cy="860" r="12"/>
+      <circle cx="752" cy="836" r="6"/>
+    </g>
+  </svg>
+
+  <div class="window">
+    <header class="titlebar">
+      <img class="logo" src="orb.svg" alt="" width="34" height="34">
+      <div class="title-text">
+        <h1>Job Finder Agent</h1>
+        <p id="feedLabel">Loading feed…</p>
+      </div>
+      <div class="title-actions">
+        <label class="field compact">
+          <span>Feed</span>
+          <select id="feedSelect" aria-label="Job feed"></select>
+        </label>
+        <button class="aqua" id="settingsButton" type="button" aria-expanded="false" aria-controls="settingsPanel">Settings</button>
+        <button class="aqua primary" id="fetchButton" type="button">
+          <span class="btn-icon" aria-hidden="true">⟳</span> Fetch live jobs
+        </button>
+      </div>
+    </header>
+
+    <section class="welcome glass" id="welcomeBanner" hidden>
+      <h2>Welcome! Three steps to your first results</h2>
+      <ol>
+        <li>In <b>Settings</b>, list the skills you want jobs to require, your pay floor, and what to search for. Then save.</li>
+        <li>Set your <b>ZIP code</b> and distance below, then click <b>Update area</b>.</li>
+        <li>Click <b>Fetch live jobs</b>. The first fetch takes a few minutes.</li>
+      </ol>
+    </section>
+
+    <form class="settings glass" id="settingsPanel" hidden aria-labelledby="settingsTitle">
+      <div class="settings-head">
+        <h2 id="settingsTitle">Your profile and searches</h2>
+        <p>Saved on this computer only. Lists take one entry per line or comma.</p>
+      </div>
+      <div class="settings-grid">
+        <label class="field wide">
+          <span>Must-have skills</span>
+          <textarea id="setMustHave" rows="4" placeholder="e.g. Active Directory, PowerShell, Microsoft 365"></textarea>
+          <small>A job has to mention some of these to show up. This decides what you see.</small>
+        </label>
+        <label class="field wide">
+          <span>Nice-to-have skills</span>
+          <textarea id="setPreferred" rows="4" placeholder="e.g. Azure, Cisco, VMware"></textarea>
+          <small>These raise the score but never hide a job.</small>
+        </label>
+        <label class="field wide">
+          <span>Job titles you'd like</span>
+          <textarea id="setRoles" rows="3" placeholder="e.g. Systems Administrator, IT Analyst"></textarea>
+          <small>Small score bonus only. Titles never filter anything out.</small>
+        </label>
+        <label class="field">
+          <span>Pay floor ($/year)</span>
+          <input id="setSalary" type="number" min="0" max="1000000" step="5000" inputmode="numeric">
+        </label>
+        <label class="field">
+          <span>Must-have skills required</span>
+          <select id="setMinSkills"></select>
+        </label>
+        <label class="field">
+          <span>Your level</span>
+          <select id="setSeniority">
+            <option value="">Any</option>
+            <option value="junior">Junior</option>
+            <option value="mid">Mid</option>
+            <option value="senior">Senior</option>
+            <option value="lead">Lead</option>
+            <option value="staff">Staff</option>
+          </select>
+        </label>
+        <label class="switch">
+          <input id="setHideBelow" type="checkbox">
+          <span class="track" aria-hidden="true"><span class="knob"></span></span>
+          <span>Hide jobs that list pay under my floor</span>
+        </label>
+        <label class="field wide">
+          <span>Local searches (near your ZIP)</span>
+          <textarea id="setLocalQueries" rows="4" placeholder="One search per line, e.g. systems administrator"></textarea>
+        </label>
+        <label class="field wide">
+          <span>Remote searches (nationwide)</span>
+          <textarea id="setRemoteQueries" rows="4" placeholder="One search per line, e.g. Active Directory"></textarea>
+          <small id="queryNote"></small>
+        </label>
+        <label class="field wide">
+          <span>JSearch API key (optional)</span>
+          <input id="setJsearchKey" type="password" autocomplete="off" spellcheck="false" placeholder="Paste your RapidAPI key">
+          <small id="jsearchNote">Adds Google for Jobs results (LinkedIn, Indeed, Glassdoor, ZipRecruiter). Free tier is about 100 requests a month.</small>
+        </label>
+        <label class="switch wide">
+          <input id="setJobspy" type="checkbox">
+          <span class="track" aria-hidden="true"><span class="knob"></span></span>
+          <span>Also read LinkedIn and Indeed's public search pages (JobSpy). Uses no account, but it's against those sites' terms.</span>
+        </label>
+      </div>
+      <div class="settings-actions">
+        <button class="aqua primary" type="submit" id="settingsSave">Save settings</button>
+        <button class="aqua" type="button" id="settingsCancel">Cancel</button>
+      </div>
+    </form>
+
+    <section class="toolbar glass" aria-label="Preferences">
+      <label class="field">
+        <span>Sort by</span>
+        <select id="sortSelect">
+          <option value="score">Match score</option>
+          <option value="pay">Pay</option>
+          <option value="location">Location</option>
+          <option value="company">Company</option>
+        </select>
+      </label>
+      <label class="field">
+        <span>Salary floor</span>
+        <input id="salaryInput" type="number" min="50000" max="300000" step="5000" inputmode="numeric">
+      </label>
+      <label class="switch">
+        <input id="payToggle" type="checkbox">
+        <span class="track" aria-hidden="true"><span class="knob"></span></span>
+        <span>Hide pay under floor</span>
+      </label>
+      <label class="field">
+        <span>Core skills</span>
+        <select id="skillsSelect" title="How many of your core skills a posting must mention">
+          <option value="0">Any</option>
+          <option value="1">1 or more</option>
+          <option value="2">2 or more</option>
+          <option value="3">3 or more</option>
+          <option value="4">4 or more</option>
+        </select>
+      </label>
+      <label class="field">
+        <span>Seniority</span>
+        <select id="senioritySelect">
+          <option value="junior">Junior</option>
+          <option value="mid">Mid</option>
+          <option value="senior">Senior</option>
+          <option value="lead">Lead</option>
+          <option value="staff">Staff</option>
+        </select>
+      </label>
+      <div class="field">
+        <span>Work type</span>
+        <div class="pills" id="workPills" role="radiogroup" aria-label="Work type"></div>
+      </div>
+    </section>
+
+    <section class="toolbar area glass" aria-label="Search area">
+      <form class="area-form" id="areaForm">
+        <label class="field">
+          <span>ZIP code</span>
+          <input id="zipInput" type="text" inputmode="numeric" pattern="\d{5}" maxlength="5" autocomplete="postal-code" placeholder="ZIP" required>
+        </label>
+        <label class="field">
+          <span>Within</span>
+          <select id="radiusSelect"></select>
+        </label>
+        <button class="aqua small" type="submit" id="areaButton">Update area</button>
+      </form>
+      <p class="area-note" id="areaNote"></p>
+    </section>
+
+    <div class="statusbar" role="status" aria-live="polite">
+      <span id="countsText"></span>
+      <div class="progress" id="fetchProgress" hidden>
+        <span id="fetchText">Fetching live jobs…</span>
+      </div>
+    </div>
+
+    <main class="workspace">
+      <section class="list-pane glass" aria-label="Matched jobs">
+        <nav class="tabs" id="reviewTabs" aria-label="Review views"></nav>
+        <div class="card-list" id="cardList" tabindex="-1"></div>
+      </section>
+
+      <section class="detail-pane glass" id="detailPane" aria-label="Job details" aria-live="polite"></section>
+    </main>
+
+    <details class="sources glass">
+      <summary>Source policy</summary>
+      <ul id="sourceList"></ul>
+    </details>
+  </div>
+
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

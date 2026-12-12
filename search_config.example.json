@@ -1,0 +1,64 @@
+{
+  "_comment": "Copy to search_config.json (the dashboard's area box does this for you). radius_miles must be 10-100 in steps of 10.",
+  "home_zip": "80202",
+  "location": "Denver, CO",
+  "radius_miles": 50,
+  "date_posted": "week",
+  "queries": [
+    {
+      "query": "Microsoft 365 administrator",
+      "remote": true
+    },
+    {
+      "query": "Entra ID Active Directory",
+      "remote": true
+    },
+    {
+      "query": "Exchange Online",
+      "remote": true
+    },
+    {
+      "query": "Windows Server systems administrator",
+      "remote": true
+    },
+    {
+      "query": "IT infrastructure engineer Microsoft",
+      "remote": true
+    },
+    {
+      "query": "Microsoft 365",
+      "remote": false
+    },
+    {
+      "query": "Active Directory",
+      "remote": false
+    },
+    {
+      "query": "systems administrator",
+      "remote": false
+    },
+    {
+      "query": "IT analyst",
+      "remote": false
+    },
+    {
+      "query": "Google",
+      "remote": false
+    }
+  ],
+  "jsearch": {
+    "enabled": true,
+    "country": "us",
+    "monthly_request_budget": 100
+  },
+  "jobspy": {
+    "enabled": true,
+    "sites": [
+      "linkedin",
+      "indeed"
+    ],
+    "results_per_query": 15,
+    "fetch_description": true,
+    "pause_seconds": 10
+  }
+}

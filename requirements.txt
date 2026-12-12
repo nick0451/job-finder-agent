@@ -1,0 +1,2 @@
+# Optional: logged-out board coverage (LinkedIn/Indeed) for live discovery
+python-jobspy>=1.4
